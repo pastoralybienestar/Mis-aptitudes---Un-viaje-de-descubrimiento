@@ -1,0 +1,3618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis aptitudes: un viaje para descubrir lo que puedo hacer y desarrollar</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y CONFIGURACIÓN BASE (CSS 100% NATIVO AUTOCONTENIDO)
+       ========================================================================== */
+    :root {
+      /* Paleta luminosa y moderna */
+      --blue: #2563EB;
+      --blue-alt: #0280AE;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --violet: #7C3AED;
+      --violet-soft: #F5F3FF;
+      --violet-border: #DDD6FE;
+      --cyan: #06B6D4;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --coral: #FB7185;
+      --coral-warm: #F97316;
+      --coral-soft: #FFF1F2;
+      --coral-border: #FECDD3;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+
+      /* Superficies y texto */
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-main: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-medium: #CBD5E1;
+
+      /* Gradientes */
+      --grad-hero: linear-gradient(135deg, #2563EB 0%, #7C3AED 55%, #06B6D4 100%);
+      --grad-primary: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      --grad-warm: linear-gradient(135deg, #F97316 0%, #FB7185 100%);
+      --grad-teal: linear-gradient(135deg, #0D9488 0%, #06B6D4 100%);
+
+      /* Sombras y radios */
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -12px rgba(37, 99, 235, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      /* Pila tipográfica moderna 100% nativa (sin CDN externos) */
+      --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+      /* Transiciones */
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset y box-sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 92% 12%, rgba(124, 58, 237, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.05) 0%, transparent 45%);
+    }
+
+    /* Barras de desplazamiento personalizadas con degradado suave */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #60A5FA 0%, #8B5CF6 55%, #22D3EE 100%);
+      border-radius: 999px;
+      border: 2px solid #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2563EB 0%, #7C3AED 55%, #06B6D4 100%);
+    }
+
+    /* Accesibilidad de foco */
+    :focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.45);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-main);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ==========================================================================
+       2. CABECERA PEGAJOSA, BARRA DE PROGRESO Y MAPA DE ESTACIONES
+       ========================================================================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem 0.65rem;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 0.2rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--grad-hero);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-pause {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: #B45309;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      min-height: 40px;
+    }
+
+    .btn-pause:hover {
+      background: #FEF3C7;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-pause span.pause-label {
+      display: none;
+    }
+
+    .btn-icon-subtle {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-icon-subtle:hover {
+      color: var(--coral);
+      border-color: var(--coral-border);
+      background: var(--coral-soft);
+    }
+
+    /* Barra de progreso */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--grad-hero);
+      border-radius: var(--radius-pill);
+      transition: width 0.5s var(--ease);
+    }
+
+    .progress-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    /* Mapa visual interactivo del recorrido */
+    .journey-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s var(--ease);
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+
+    .step-pill:hover {
+      border-color: var(--blue-border);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .step-num {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: all 0.22s var(--ease);
+    }
+
+    .step-pill.visited .step-num {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .step-pill.active {
+      border-color: var(--blue);
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .step-pill.active .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       3. CONTENEDOR PRINCIPAL Y ANIMACIONES DE ESTACIÓN
+       ========================================================================== */
+    .main-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 4rem;
+    }
+
+    .station-view {
+      display: none;
+      animation: fadeSlideIn 0.4s var(--ease) both;
+    }
+
+    .station-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. COMPONENTES REUTILIZABLES (TARJETAS, BOTONES, ETIQUETAS, AVISOS)
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-soft {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    }
+
+    .station-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1.4rem;
+      margin-bottom: 1.35rem;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .station-hero::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .hero-welcome { background: var(--grad-hero); }
+    .hero-s1 { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); }
+    .hero-s2 { background: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%); }
+    .hero-s3 { background: linear-gradient(135deg, #0D9488 0%, #06B6D4 100%); }
+    .hero-s4 { background: linear-gradient(135deg, #7C3AED 0%, #FF6B6B 100%); }
+    .hero-s5 { background: linear-gradient(135deg, #2563EB 0%, #7C3AED 60%, #F59E0B 100%); }
+    .hero-final { background: linear-gradient(135deg, #0F172A 0%, #2563EB 55%, #7C3AED 100%); }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .station-hero h1,
+    .station-hero h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.45rem, 4vw, 2.15rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .station-hero p {
+      color: rgba(255, 255, 255, 0.93);
+      font-size: 0.98rem;
+      max-width: 68ch;
+    }
+
+    /* Títulos de sección y etiquetas */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-coral { background: var(--coral-soft); color: #E11D48; }
+    .badge-amber { background: var(--amber-soft); color: #B45309; }
+
+    .lead-text {
+      color: var(--text-body);
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+      min-height: 46px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--blue);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      background: #F8FAFC;
+    }
+
+    .btn-warm {
+      background: var(--grad-warm);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(255, 107, 107, 0.34);
+    }
+
+    .btn-warm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 107, 107, 0.42);
+    }
+
+    .btn-teal {
+      background: var(--grad-teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+    }
+
+    .btn-teal:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.9rem;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+
+    /* Navegación inferior de cada estación */
+    .station-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Cajas de retroalimentación y notas */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      margin-top: 1rem;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-soft);
+      color: #115E59;
+      animation: fadeSlideIn 0.3s var(--ease);
+    }
+
+    .feedback-box h4 {
+      color: #0F766E;
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .note-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      color: #4C1D95;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin: 1rem 0;
+    }
+
+    .note-box-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400E;
+    }
+
+    /* Campos de formulario */
+    .field-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 0.35rem;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-medium);
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      line-height: 1.5;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    /* ==========================================================================
+       5. PANTALLA DE BIENVENIDA
+       ========================================================================== */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+
+    .preview-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+
+    .preview-card:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .preview-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .preview-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. ESTACIÓN 1: CONCEPTOS Y TARJETAS "¿TE HA PASADO QUE...?"
+       ========================================================================== */
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .idea-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+    }
+
+    .idea-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .idea-item strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .idea-item span {
+      font-size: 0.87rem;
+      color: var(--text-body);
+    }
+
+    .situations-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .situation-card {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1.05rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-light);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      width: 100%;
+    }
+
+    .situation-card:hover {
+      border-color: var(--blue-border);
+      background: #FAFCFF;
+      transform: translateY(-2px);
+    }
+
+    .situation-card.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+    }
+
+    .sit-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border-medium);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.2s var(--ease);
+      color: transparent;
+    }
+
+    .situation-card.selected .sit-check {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .sit-text {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       7. ESTACIÓN 2: NIVELES Y ESCALERA DE DESARROLLO
+       ========================================================================== */
+    .levels-legend {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .level-info-card {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+    }
+
+    .level-info-card.lvl-easy { border-color: var(--teal-border); background: var(--teal-soft); }
+    .level-info-card.lvl-growing { border-color: var(--blue-border); background: var(--blue-soft); }
+    .level-info-card.lvl-explore { border-color: var(--violet-border); background: var(--violet-soft); }
+
+    .level-info-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .level-info-card p {
+      font-size: 0.86rem;
+      color: var(--text-body);
+    }
+
+    .ladder-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .ladder-item {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .ladder-item-title {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .level-pill {
+      flex: 1 1 auto;
+      padding: 0.52rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      min-height: 40px;
+      text-align: center;
+    }
+
+    .level-pill:hover {
+      border-color: var(--border-medium);
+      background: #FFFFFF;
+    }
+
+    .level-pill.active-easy {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .level-pill.active-growing {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .level-pill.active-explore {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+    }
+
+    .ladder-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-top: 1.1rem;
+    }
+
+    .ladder-col {
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+    }
+
+    .ladder-col h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       8. ESTACIÓN 3: 9 FAMILIAS DE APTITUDES Y ASOCIACIÓN COTIDIANA
+       ========================================================================== */
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+
+    .family-card {
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: all 0.22s var(--ease);
+    }
+
+    .family-card:hover {
+      border-color: var(--blue-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .family-card.expanded {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .family-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .family-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .family-title-wrap {
+      flex: 1;
+    }
+
+    .family-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .family-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .family-chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .family-card.expanded .family-chevron {
+      transform: rotate(180deg);
+      color: var(--blue);
+    }
+
+    .family-body {
+      display: none;
+      padding: 0 1.05rem 1.1rem;
+      border-top: 1px dashed var(--border-light);
+      animation: fadeSlideIn 0.25s var(--ease);
+    }
+
+    .family-card.expanded .family-body {
+      display: block;
+    }
+
+    .family-desc {
+      margin-top: 0.8rem;
+      font-size: 0.91rem;
+      color: var(--text-body);
+      margin-bottom: 0.7rem;
+    }
+
+    .family-examples {
+      background: var(--bg-page);
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-body);
+    }
+
+    .family-examples strong {
+      color: var(--text-main);
+    }
+
+    /* Situaciones cotidianas de asociación */
+    .assoc-card {
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      background: #FFFFFF;
+      margin-bottom: 1rem;
+    }
+
+    .assoc-title {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .assoc-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .chip-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .select-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      min-height: 36px;
+    }
+
+    .select-chip:hover {
+      border-color: var(--blue-border);
+      background: #FFFFFF;
+    }
+
+    .select-chip.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.22);
+    }
+
+    /* ==========================================================================
+       9. ESTACIÓN 4: MI MAPA DE APTITUDES, EVIDENCIAS Y LO QUE OTROS RECONOCEN
+       ========================================================================== */
+    .map-builder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .map-tab-btn {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-body);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s var(--ease);
+      min-height: 40px;
+    }
+
+    .map-tab-btn:hover {
+      border-color: var(--blue-border);
+    }
+
+    .map-tab-btn .count-badge {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .map-tab-btn.active {
+      background: var(--grad-primary);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .map-tab-btn.active .count-badge {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .map-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+    }
+
+    .map-panel-prompt {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+    }
+
+    .apt-toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .apt-toggle-card {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.78rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s var(--ease);
+      min-height: 52px;
+    }
+
+    .apt-toggle-card:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-1px);
+    }
+
+    .apt-toggle-card.selected {
+      border-color: var(--violet);
+      background: var(--violet-soft);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.14);
+    }
+
+    .apt-toggle-card .apt-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .evidence-card {
+      padding: 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      margin-bottom: 1rem;
+    }
+
+    .evidence-tags-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0.65rem 0 0.45rem;
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. ESTACIÓN 5: MI PRÓXIMO RETO
+       ========================================================================== */
+    .action-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .action-chip {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      min-height: 40px;
+      text-align: left;
+    }
+
+    .action-chip:hover {
+      border-color: var(--coral-border);
+      background: var(--coral-soft);
+    }
+
+    .action-chip.selected {
+      background: var(--grad-warm);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.28);
+    }
+
+    /* ==========================================================================
+       11. EXPERIENCIA FINAL: TABLERO VISUAL PERSONALIZADO
+       ========================================================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dash-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .dash-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dash-card.accent-blue { border-top: 4px solid var(--blue); }
+    .dash-card.accent-teal { border-top: 4px solid var(--teal); }
+    .dash-card.accent-violet { border-top: 4px solid var(--violet); }
+    .dash-card.accent-coral { border-top: 4px solid var(--coral); }
+    .dash-card.accent-amber { border-top: 4px solid var(--amber); }
+
+    .empty-state {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .evidence-summary-item {
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      margin-bottom: 0.65rem;
+    }
+
+    .evidence-summary-item strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .evidence-summary-item p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .closing-phrases {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .phrase-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .phrase-box label {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--violet);
+      margin-bottom: 0.45rem;
+    }
+
+    .closing-manifesto {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 55%, #F0FDFA 100%);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .closing-manifesto p {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 64ch;
+      margin: 0 auto 1.35rem;
+      line-height: 1.55;
+    }
+
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    /* ==========================================================================
+       12. MODALES Y TOAST DE GUARDADO
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeOnly 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeOnly {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.3);
+      position: relative;
+      animation: fadeSlideIn 0.25s var(--ease);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .pause-question-card {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFF1F2 100%);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--text-main);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVIDAD (TABLET Y ESCRITORIO)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .btn-pause span.pause-label {
+        display: inline;
+      }
+      .header-inner {
+        padding: 0.85rem 1.5rem 0.75rem;
+      }
+      .main-container {
+        padding: 1.75rem 1.5rem 4.5rem;
+      }
+      .card {
+        padding: 1.75rem;
+      }
+      .station-hero {
+        padding: 2.1rem 2rem;
+      }
+      .welcome-grid,
+      .ideas-grid,
+      .situations-grid,
+      .apt-toggle-grid,
+      .closing-phrases {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .levels-legend,
+      .ladder-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .families-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .families-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .apt-toggle-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .ladder-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .level-pills {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    /* ==========================================================================
+       14. ESTILOS DE IMPRESIÓN (@media print)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .top-header,
+      .station-footer,
+      .final-actions,
+      .no-print,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .main-container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .station-view {
+        display: none !important;
+      }
+      #view-final {
+        display: block !important;
+      }
+      .station-hero {
+        background: #F1F5F9 !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1;
+      }
+      .station-hero h1,
+      .station-hero h2,
+      .station-hero p {
+        color: #0F172A !important;
+      }
+      .card, .dash-card, .closing-manifesto {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      textarea, input[type="text"] {
+        border: 1px solid #CBD5E1 !important;
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       CABECERA FIJA CON PROGRESO, PAUSA SORPRESA Y MAPA DE ESTACIONES
+       ======================================================================== -->
+  <header class="top-header" role="banner">
+    <div class="header-inner">
+      <div class="header-row">
+        <button type="button" class="brand" id="btn-home" aria-label="Ir a la pantalla de bienvenida">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Mis aptitudes</span>
+            <span class="brand-sub">Un viaje de descubrimiento</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <button type="button" class="btn-pause" id="btn-open-pause" title="Abrir pregunta sorpresa: Una pausa para reconocerme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            <span class="pause-label">Una pausa para reconocerme</span>
+          </button>
+
+          <button type="button" class="btn-icon-subtle" id="btn-open-reset" title="Reiniciar mi recorrido" aria-label="Reiniciar mi recorrido">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="progress-wrap" aria-label="Progreso del recorrido">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-text" id="progress-text">0% explorado</span>
+      </div>
+
+      <!-- Mapa visual de estaciones -->
+      <nav class="journey-nav" id="journey-nav" aria-label="Mapa de estaciones del recorrido"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL DEL RECORRIDO
+       ======================================================================== -->
+  <main class="main-container" id="main-content">
+
+    <!-- ======================================================================
+         PANTALLA DE INICIO (BIENVENIDA)
+         ====================================================================== -->
+    <section class="station-view active" id="view-welcome" aria-labelledby="welcome-heading">
+      <div class="station-hero hero-welcome">
+        <span class="hero-badge">Experiencia autoguiada</span>
+        <h1 id="welcome-heading">Mis aptitudes: un viaje para descubrir lo que puedo hacer y desarrollar</h1>
+        <p>
+          Todas las personas contamos con capacidades valiosas: algunas ya nos resultan naturales, otras están creciendo y muchas aún esperan que las exploremos. Este recorrido está diseñado para que te conozcas a tu propio ritmo, sin exámenes ni etiquetas.
+        </p>
+        <div style="margin-top: 1.35rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <button type="button" class="btn btn-white" id="btn-start-journey">
+            <span id="start-btn-label">Comenzar el viaje</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-go-final-shortcut" style="display:none; background: rgba(255,255,255,0.16); color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
+            Ver mi mapa personal
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Tu recorrido en 5 estaciones</h2>
+        <p class="lead-text">
+          Avanza a tu ritmo, omite cualquier pregunta que prefieras dejar para después y vuelve a las estaciones anteriores cuando quieras. Tus respuestas se guardan automáticamente en este dispositivo.
+        </p>
+
+        <div class="welcome-grid">
+          <div class="preview-card" data-goto="s1" role="button" tabindex="0">
+            <div class="preview-num" style="background: var(--blue);">1</div>
+            <div>
+              <h3>¿Qué son las aptitudes?</h3>
+              <p>Descubre qué son, por qué vale la pena reconocerlas e identifica señales en tu día a día.</p>
+            </div>
+          </div>
+          <div class="preview-card" data-goto="s2" role="button" tabindex="0">
+            <div class="preview-num" style="background: var(--violet);">2</div>
+            <div>
+              <h3>Mis aptitudes pueden crecer</h3>
+              <p>Explora en qué nivel sientes distintas capacidades hoy y recuerda que siempre pueden fortalecerse.</p>
+            </div>
+          </div>
+          <div class="preview-card" data-goto="s3" role="button" tabindex="0">
+            <div class="preview-num" style="background: var(--teal);">3</div>
+            <div>
+              <h3>Un mundo de aptitudes</h3>
+              <p>Conoce 9 familias de aptitudes cotidianas y observa cómo se combinan en una misma actividad.</p>
+            </div>
+          </div>
+          <div class="preview-card" data-goto="s4" role="button" tabindex="0">
+            <div class="preview-num" style="background: var(--coral);">4</div>
+            <div>
+              <h3>¿Cuáles reconozco en mí?</h3>
+              <p>Construye tu mapa personal con evidencias reales de tus experiencias y pistas de quienes te rodean.</p>
+            </div>
+          </div>
+          <div class="preview-card" data-goto="s5" role="button" tabindex="0">
+            <div class="preview-num" style="background: var(--amber);">5</div>
+            <div>
+              <h3>Mi siguiente nivel</h3>
+              <p>Elige una aptitud que quieras fortalecer y diseña un pequeño paso concreto para empezar.</p>
+            </div>
+          </div>
+          <div class="preview-card" data-goto="final" role="button" tabindex="0">
+            <div class="preview-num" style="background: linear-gradient(135deg,#0F172A,#2563EB);">★</div>
+            <div>
+              <h3>Mi mapa de aptitudes</h3>
+              <p>Reúne todos tus descubrimientos en un tablero visual personalizado que puedes guardar o imprimir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 1: ¿QUÉ SON LAS APTITUDES?
+         ====================================================================== -->
+    <section class="station-view" id="view-s1" aria-labelledby="s1-heading">
+      <div class="station-hero hero-s1">
+        <span class="hero-badge">Estación 1 de 5</span>
+        <h2 id="s1-heading">¿Qué son las aptitudes? Descubre de qué eres capaz</h2>
+        <p>
+          Las aptitudes son las capacidades o facilidades que tenemos para realizar determinadas actividades, aprender, comprender información o resolver situaciones de la vida diaria.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="section-badge badge-blue">Para tener en mente</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">Claves para entender tus aptitudes</h3>
+
+        <div class="ideas-grid">
+          <div class="idea-item">
+            <div class="idea-icon" style="background: var(--blue-soft); color: var(--blue);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <div>
+              <strong>¿Por qué importa reconocerlas?</strong>
+              <span>Te ayudan a identificar tus capacidades, conocerte mejor y descubrir aspectos que puedes seguir fortaleciendo.</span>
+            </div>
+          </div>
+
+          <div class="idea-item">
+            <div class="idea-icon" style="background: var(--violet-soft); color: var(--violet);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <strong>Cada persona es distinta</strong>
+              <span>Todas las personas tenemos diferentes aptitudes y no todas se desarrollan al mismo nivel ni al mismo ritmo.</span>
+            </div>
+          </div>
+
+          <div class="idea-item">
+            <div class="idea-icon" style="background: var(--teal-soft); color: var(--teal);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <strong>Crecen con la experiencia</strong>
+              <span>Aunque algunas actividades se nos facilitan más que otras, las aptitudes se fortalecen con la práctica, el aprendizaje y las experiencias.</span>
+            </div>
+          </div>
+
+          <div class="idea-item">
+            <div class="idea-icon" style="background: var(--amber-soft); color: #B45309;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+            </div>
+            <div>
+              <strong>Que cueste hoy no es un límite</strong>
+              <span>Que algo te resulte difícil en este momento no significa que no puedas aprenderlo y mejorarlo con el tiempo.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad Estación 1 -->
+      <div class="card">
+        <span class="section-badge badge-teal">Actividad interactiva</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«¿Te ha pasado que...?»</h3>
+        <p class="lead-text">
+          Selecciona las situaciones cotidianas con las que te identificas. Puedes elegir una, varias o todas las que sientas cercanas.
+        </p>
+
+        <div class="situations-grid" id="s1-situations-container"></div>
+
+        <div id="s1-feedback" class="feedback-box" style="display: none;" aria-live="polite"></div>
+      </div>
+
+      <div class="station-footer">
+        <button type="button" class="btn btn-secondary" data-goto="welcome">← Bienvenida</button>
+        <button type="button" class="btn btn-primary" data-goto="s2">Siguiente: Estación 2 →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 2: MIS APTITUDES PUEDEN CRECER
+         ====================================================================== -->
+    <section class="station-view" id="view-s2" aria-labelledby="s2-heading">
+      <div class="station-hero hero-s2">
+        <span class="hero-badge">Estación 2 de 5</span>
+        <h2 id="s2-heading">Mis aptitudes pueden crecer: ¿en qué nivel estoy?</h2>
+        <p>
+          Las aptitudes no son fijas. La práctica, el aprendizaje, la constancia y las oportunidades te permiten fortalecerlas. Tu nivel actual es solo un punto de partida, nunca un techo, y este ejercicio no es para competir ni compararte con nadie.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="section-badge badge-violet">Tres momentos de desarrollo</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">¿Cómo se sienten tus capacidades hoy?</h3>
+
+        <div class="levels-legend">
+          <div class="level-info-card lvl-easy">
+            <h4 style="color: #0F766E;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+              Se me facilita
+            </h4>
+            <p>Tengo experiencia y suelo realizar esta actividad con facilidad.</p>
+          </div>
+
+          <div class="level-info-card lvl-growing">
+            <h4 style="color: #1D4ED8;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+              Estoy desarrollándola
+            </h4>
+            <p>Puedo hacerlo, pero todavía necesito practicar o aprender más.</p>
+          </div>
+
+          <div class="level-info-card lvl-explore">
+            <h4 style="color: #6D28D9;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Quiero explorarla
+            </h4>
+            <p>Tengo poca experiencia o aún no he tenido suficientes oportunidades para descubrir cómo me va.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad Estación 2 -->
+      <div class="card">
+        <span class="section-badge badge-blue">Actividad interactiva</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Mi escalera de desarrollo»</h3>
+        <p class="lead-text">
+          Ubica cada capacidad en el nivel que mejor refleje cómo la sientes hoy. Puedes cambiar tu elección en cualquier momento.
+        </p>
+
+        <div class="ladder-list" id="s2-ladder-container"></div>
+
+        <!-- Resumen visual de la escalera -->
+        <div id="s2-summary-wrap" style="display: none; margin-top: 1.4rem;">
+          <h4 style="font-size: 1rem; margin-bottom: 0.35rem;">Vista rápida de tu escalera actual</h4>
+          <div class="ladder-summary-grid" id="s2-summary-grid"></div>
+          <div class="feedback-box" id="s2-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="station-footer">
+        <button type="button" class="btn btn-secondary" data-goto="s1">← Estación 1</button>
+        <button type="button" class="btn btn-primary" data-goto="s3">Siguiente: Estación 3 →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 3: UN MUNDO DE APTITUDES
+         ====================================================================== -->
+    <section class="station-view" id="view-s3" aria-labelledby="s3-heading">
+      <div class="station-hero hero-s3">
+        <span class="hero-badge">Estación 3 de 5</span>
+        <h2 id="s3-heading">Un mundo de aptitudes: conoce sus diferentes tipos</h2>
+        <p>
+          Existen muchas formas de ser capaz. Explora estas nueve familias de aptitudes para ampliar tu mirada y descubrir capacidades que quizás ya usas sin haberles puesto nombre.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <span class="section-badge badge-teal">Explora libremente</span>
+            <h3 class="section-title" style="margin-top: 0.45rem;">Las 9 familias de aptitudes</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-all-families">Desplegar todas</button>
+        </div>
+        <p class="lead-text">Toca cada tarjeta para leer su explicación sencilla y ver ejemplos de la vida cotidiana.</p>
+
+        <div class="families-grid" id="s3-families-container"></div>
+
+        <div class="note-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            <strong>Nota orientativa:</strong> Estas categorías son una guía sencilla para explorar tus capacidades; no constituyen una clasificación exhaustiva ni una prueba estandarizada. Recuerda además que las <em>aptitudes</em> (lo que puedes hacer o desarrollar) son distintas de tus <em>intereses</em> (lo que te gusta), tu <em>personalidad</em> o tus <em>valores</em>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad Estación 3 -->
+      <div class="card">
+        <span class="section-badge badge-violet">Actividad interactiva</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Conoce las familias de aptitudes»</h3>
+        <p class="lead-text">
+          En la vida real casi nunca usamos una sola aptitud a la vez. Explora estas situaciones cotidianas y selecciona las aptitudes que creas que entran en juego en cada una. No hay respuestas correctas ni incorrectas.
+        </p>
+
+        <div id="s3-assoc-container"></div>
+      </div>
+
+      <div class="station-footer">
+        <button type="button" class="btn btn-secondary" data-goto="s2">← Estación 2</button>
+        <button type="button" class="btn btn-primary" data-goto="s4">Siguiente: Estación 4 →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 4: ¿CUÁLES RECONOZCO EN MÍ?
+         ====================================================================== -->
+    <section class="station-view" id="view-s4" aria-labelledby="s4-heading">
+      <div class="station-hero hero-s4">
+        <span class="hero-badge">Estación 4 de 5</span>
+        <h2 id="s4-heading">¿Cuáles reconozco en mí? Construye tu mapa de aptitudes</h2>
+        <p>
+          Ahora el foco eres tú. Tómate un momento para mirar tus propias experiencias, identificar qué capacidades reconoces hoy y cuáles te gustaría explorar más adelante.
+        </p>
+      </div>
+
+      <!-- Actividad 1: Mi mapa de aptitudes -->
+      <div class="card">
+        <span class="section-badge badge-violet">Actividad 1</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Mi mapa de aptitudes»</h3>
+        <p class="lead-text">
+          Elige cada categoría y marca libremente las aptitudes que correspondan contigo. No tienes que seleccionar una cantidad obligatoria; marca solo lo que tenga sentido para ti.
+        </p>
+
+        <div class="map-builder-tabs" id="s4-map-tabs" role="tablist"></div>
+        <div class="map-panel" id="s4-map-panel"></div>
+        <div class="feedback-box" id="s4-map-feedback" style="display:none;" aria-live="polite"></div>
+      </div>
+
+      <!-- Actividad 2: Mis evidencias -->
+      <div class="card">
+        <span class="section-badge badge-blue">Actividad 2 · Opcional</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Mis evidencias»</h3>
+        <p class="lead-text">
+          Tus recuerdos y experiencias cotidianas son la mejor prueba de lo que puedes hacer. Responde las preguntas que quieras (puedes omitir las que prefieras) y relaciona cada respuesta con una o más aptitudes.
+        </p>
+
+        <div id="s4-evidences-container"></div>
+      </div>
+
+      <!-- Actividad 3: Lo que otros reconocen en mí -->
+      <div class="card">
+        <span class="section-badge badge-amber">Actividad 3 · Opcional</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Lo que otros reconocen en mí»</h3>
+
+        <div class="note-box note-box-amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            A veces otras personas notan capacidades en nosotros que pasamos por alto. Recuerda que <strong>las opiniones de otros son solo pistas para conocerte mejor, no verdades absolutas</strong>. Esta sección es completamente opcional.
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="other-q1">¿Qué suelen decirme que hago bien? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="other-q1" placeholder="Ej. Me dicen que explico con paciencia, que soy bueno organizando planes..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="other-q2">¿Para qué actividades suelen buscar mi ayuda? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="other-q2" placeholder="Ej. Para resolver dudas técnicas, revisar textos, mediar en un grupo..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="other-q3">¿Qué capacidades mías han destacado otras personas? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="other-q3" placeholder="Ej. Mi creatividad, mi observación de detalles, mi coordinación..."></textarea>
+        </div>
+      </div>
+
+      <div class="station-footer">
+        <button type="button" class="btn btn-secondary" data-goto="s3">← Estación 3</button>
+        <button type="button" class="btn btn-primary" data-goto="s5">Siguiente: Estación 5 →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ESTACIÓN 5: MI SIGUIENTE NIVEL
+         ====================================================================== -->
+    <section class="station-view" id="view-s5" aria-labelledby="s5-heading">
+      <div class="station-hero hero-s5">
+        <span class="hero-badge">Estación 5 de 5</span>
+        <h2 id="s5-heading">Mi siguiente nivel: ¿qué puedo desarrollar?</h2>
+        <p>
+          Reconocer tus aptitudes actuales no solo celebra lo que ya haces bien; también te abre nuevas puertas para aprender, experimentar y crecer paso a paso.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="section-badge badge-coral">Actividad interactiva</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">«Mi próximo reto»</h3>
+        <p class="lead-text">
+          Elige una aptitud que te gustaría desarrollar o fortalecer y diseña un plan sencillo y realista. Todas las preguntas son opcionales y puedes ajustarlas cuando quieras.
+        </p>
+
+        <div class="field-group">
+          <label class="field-label" for="s5-apt-select">¿Qué aptitud quiero desarrollar o fortalecer?</label>
+          <select id="s5-apt-select">
+            <option value="">Selecciona una familia de aptitudes...</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="s5-custom-wrap" style="display: none;">
+          <label class="field-label" for="s5-custom-apt">Escribe la aptitud o capacidad específica:</label>
+          <input type="text" id="s5-custom-apt" placeholder="Ej. Hablar en público, editar videos, gestionar mejor mi tiempo...">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s5-why">¿Por qué me gustaría fortalecerla? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="s5-why" placeholder="¿Qué te motiva o qué te gustaría lograr con esta capacidad?"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s5-need">¿Qué necesito aprender o practicar? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="s5-need" placeholder="Ej. Practicar con ejercicios cortos, aprender herramientas básicas..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s5-exp">¿Qué actividad o experiencia podría ayudarme? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="s5-exp" placeholder="Ej. Unirme a un taller, participar en un proyecto pequeño, practicar con alguien..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="s5-step">¿Qué pequeño paso puedo dar para comenzar? <span class="field-hint">(Opcional)</span></label>
+          <textarea id="s5-step" placeholder="Algo concreto y alcanzable para esta semana..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Elige una acción concreta para poner en práctica:</span>
+          <div class="action-chips" id="s5-action-chips"></div>
+        </div>
+
+        <div class="field-group" style="margin-top: 1.2rem;">
+          <label class="field-label" for="s5-commitment">Mi compromiso personal <span class="field-hint">(Opcional)</span></label>
+          <textarea id="s5-commitment" placeholder="Ej. Me comprometo a darme el permiso de aprender poco a poco, dedicando un espacio esta semana sin presionarme por hacerlo perfecto."></textarea>
+        </div>
+
+        <div id="s5-feedback" class="feedback-box" style="display:none;" aria-live="polite"></div>
+      </div>
+
+      <div class="station-footer">
+        <button type="button" class="btn btn-secondary" data-goto="s4">← Estación 4</button>
+        <button type="button" class="btn btn-teal" data-goto="final">Ver mi mapa de aptitudes ★</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         EXPERIENCIA FINAL: MI MAPA DE APTITUDES
+         ====================================================================== -->
+    <section class="station-view" id="view-final" aria-labelledby="final-heading">
+      <div class="station-hero hero-final">
+        <span class="hero-badge">Resumen personalizado</span>
+        <h2 id="final-heading">Mi mapa de aptitudes: lo que reconozco y puedo desarrollar</h2>
+        <p>
+          Aquí se reúne todo lo que exploraste durante el recorrido. No es un diagnóstico ni una calificación: es una fotografía viva de tus capacidades hoy y de los caminos que puedes construir.
+        </p>
+      </div>
+
+      <!-- Tablero visual personalizado -->
+      <div class="dashboard-grid" id="final-dashboard-grid"></div>
+
+      <!-- Sección de evidencias y pistas -->
+      <div class="card" id="final-evidences-card">
+        <h3 class="section-title">Experiencias que respaldan mis capacidades</h3>
+        <div id="final-evidences-body"></div>
+      </div>
+
+      <!-- Sección de próximo reto -->
+      <div class="card" id="final-challenge-card">
+        <h3 class="section-title">Mi próximo reto de crecimiento</h3>
+        <div id="final-challenge-body"></div>
+      </div>
+
+      <!-- Frases de cierre interactivas -->
+      <div class="card">
+        <span class="section-badge badge-violet">Reflexión de cierre</span>
+        <h3 class="section-title" style="margin-top: 0.45rem;">Lo que descubro sobre mis capacidades</h3>
+        <p class="lead-text">Completa estas frases con tus propias palabras para cerrar tu mapa. Se guardan automáticamente y se incluirán si descargas o imprimes tu resumen.</p>
+
+        <div class="closing-phrases">
+          <div class="phrase-box">
+            <label for="close-p1">Hoy reconozco que se me facilita...</label>
+            <textarea id="close-p1" placeholder="Escribe aquí tu descubrimiento..."></textarea>
+          </div>
+          <div class="phrase-box">
+            <label for="close-p2">Una capacidad que antes no había valorado es...</label>
+            <textarea id="close-p2" placeholder="Escribe aquí tu descubrimiento..."></textarea>
+          </div>
+          <div class="phrase-box">
+            <label for="close-p3">Una aptitud que quiero seguir desarrollando es...</label>
+            <textarea id="close-p3" placeholder="Escribe aquí tu descubrimiento..."></textarea>
+          </div>
+          <div class="phrase-box">
+            <label for="close-p4">Para fortalecerla puedo comenzar por...</label>
+            <textarea id="close-p4" placeholder="Escribe aquí tu primer paso..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje de cierre textual y acciones -->
+      <div class="closing-manifesto">
+        <p>
+          «Conocer tus aptitudes es reconocer parte de lo que puedes hacer, aprender y construir. No son límites ni etiquetas que determinen quién eres. Son capacidades que puedes seguir descubriendo y desarrollando a lo largo de tu vida».
+        </p>
+
+        <div class="final-actions no-print">
+          <button type="button" class="btn btn-warm" id="btn-continue-possibilities">
+            CONTINUAR DESCUBRIENDO MIS POSIBILIDADES
+          </button>
+        </div>
+
+        <div class="final-actions no-print" style="margin-top: 0.9rem;">
+          <button type="button" class="btn btn-teal btn-sm" id="btn-download-map">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar imagen (PNG)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-map">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Imprimir / Guardar en PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="station-footer no-print">
+        <button type="button" class="btn btn-secondary" data-goto="s5">← Volver a Estación 5</button>
+        <button type="button" class="btn btn-secondary" data-goto="welcome">Ir al inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL: UNA PAUSA PARA RECONOCERME (PREGUNTAS SORPRESA)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-pause" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="idea-icon" style="width:42px; height:42px; background:var(--amber-soft); color:#B45309; border:1px solid var(--amber-border);" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <div>
+            <span class="section-badge badge-amber">Pregunta sorpresa</span>
+            <h3 id="pause-modal-title" style="margin-top: 0.2rem;">Una pausa para reconocerme</h3>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-pause" aria-label="Cerrar ventana">✕</button>
+      </div>
+
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+        A veces una pregunta breve abre una gran idea. Puedes rotar la pregunta o escribir una reflexión rápida para guardarla en tu recorrido.
+      </p>
+
+      <div class="pause-question-card" id="pause-question-text"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="pause-note-input">Mi reflexión breve <span class="field-hint">(Opcional, se guarda automáticamente)</span></label>
+        <textarea id="pause-note-input" placeholder="Escribe lo primero que te venga a la mente..."></textarea>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; margin-top: 0.75rem;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-next-pause-q">
+          ↻ Otra pregunta sorpresa
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="modal-pause">
+          Seguir mi recorrido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: REINICIAR PROGRESO (CONFIRMACIÓN PERSONALIZADA SIN confirm())
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-reset" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="idea-icon" style="width:40px; height:40px; background:var(--coral-soft); color:#E11D48; border:1px solid var(--coral-border);" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </span>
+          <h3 id="reset-modal-title">¿Deseas reiniciar tu recorrido?</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-reset" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <p style="font-size: 0.94rem; margin-bottom: 1.25rem;">
+        Si reinicias, se borrarán las selecciones y textos guardados en este dispositivo para que puedas empezar desde cero. Si prefieres conservarlos, puedes descargar tu mapa antes.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.65rem;">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="modal-reset">Cancelar</button>
+        <button type="button" class="btn btn-warm btn-sm" id="btn-confirm-reset">Sí, empezar de nuevo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONTINUAR DESCUBRIENDO MIS POSIBILIDADES
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-possibilities" role="dialog" aria-modal="true" aria-labelledby="poss-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <span class="idea-icon" style="width:42px; height:42px; background:var(--teal-soft); color:var(--teal); border:1px solid var(--teal-border);" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </span>
+          <div>
+            <span class="section-badge badge-teal">Tu camino sigue abierto</span>
+            <h3 id="poss-modal-title" style="margin-top: 0.2rem;">¡Sigue explorando tus posibilidades!</h3>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-possibilities" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <p style="font-size: 0.94rem; margin-bottom: 1rem;">
+        Tus aptitudes evolucionan contigo cada vez que pruebas algo nuevo, pides ayuda, practicas o reflexionas sobre tus logros. ¿Qué te gustaría hacer ahora?
+      </p>
+      <div style="display: grid; gap: 0.65rem;">
+        <button type="button" class="btn btn-primary" id="btn-poss-download">Descargar mi mapa en imagen (PNG)</button>
+        <button type="button" class="btn btn-secondary" id="btn-poss-pause">Abrir «Una pausa para reconocerme»</button>
+        <button type="button" class="btn btn-secondary" id="btn-poss-explore">Volver a explorar las 9 familias de aptitudes</button>
+        <button type="button" class="btn btn-secondary" id="btn-poss-challenge">Editar mi próximo reto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación sutil (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       LÓGICA DE LA APLICACIÓN (JAVASCRIPT VANILLA)
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. DATOS ESTÁTICOS DEL RECORRIDO
+         ====================================================================== */
+      const STORAGE_KEY = 'mis_aptitudes_viaje_v1';
+
+      const STATIONS = [
+        { id: 'welcome', label: 'Inicio', short: 'Inicio' },
+        { id: 's1', label: 'Estación 1', short: '1. ¿Qué son?' },
+        { id: 's2', label: 'Estación 2', short: '2. Mi nivel' },
+        { id: 's3', label: 'Estación 3', short: '3. Tipos' },
+        { id: 's4', label: 'Estación 4', short: '4. En mí' },
+        { id: 's5', label: 'Estación 5', short: '5. Mi reto' },
+        { id: 'final', label: 'Mi mapa', short: '★ Mi mapa' }
+      ];
+
+      // Estación 1: Tarjetas "¿Te ha pasado que...?"
+      const S1_SITUATIONS = [
+        {
+          id: 'apparatus',
+          text: 'Entiendes rápidamente cómo funciona un aparato.',
+          related: 'Aptitud mecánica y práctica / científica'
+        },
+        {
+          id: 'explain',
+          text: 'Se te facilita explicar algo para que otros lo comprendan.',
+          related: 'Aptitud verbal y social-comunicativa'
+        },
+        {
+          id: 'solutions',
+          text: 'Encuentras soluciones cuando aparece un problema.',
+          related: 'Aptitud científica-investigativa, práctica o numérica'
+        },
+        {
+          id: 'organize',
+          text: 'Te resulta fácil organizar actividades.',
+          related: 'Aptitud organizativa y social'
+        },
+        {
+          id: 'imagine_space',
+          text: 'Puedes imaginar cómo quedaría un espacio antes de modificarlo.',
+          related: 'Aptitud espacial y artística-creativa'
+        },
+        {
+          id: 'coordination',
+          text: 'Aprendes rápidamente una actividad que requiere coordinación y movimiento.',
+          related: 'Aptitud corporal y motriz'
+        }
+      ];
+
+      // Estación 2: Escalera de desarrollo
+      const S2_CAPACITIES = [
+        { id: 'cap1', text: 'Expresar ideas con claridad.' },
+        { id: 'cap2', text: 'Resolver problemas numéricos.' },
+        { id: 'cap3', text: 'Imaginar y crear cosas nuevas.' },
+        { id: 'cap4', text: 'Organizar información.' },
+        { id: 'cap5', text: 'Comprender cómo funcionan los objetos.' },
+        { id: 'cap6', text: 'Observar detalles.' },
+        { id: 'cap7', text: 'Coordinar movimientos.' },
+        { id: 'cap8', text: 'Investigar y encontrar explicaciones.' }
+      ];
+
+      // Estación 3: Las 9 familias de aptitudes con iconos SVG inline
+      const APTITUDE_FAMILIES = [
+        {
+          id: 'numerica',
+          name: 'Aptitud numérica',
+          color: '#2563EB',
+          bg: '#EFF6FF',
+          desc: 'Facilidad para comprender números, cantidades, cálculos y relaciones matemáticas.',
+          examples: 'Calcular gastos, comparar precios, manejar presupuestos o encontrar patrones numéricos.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>'
+        },
+        {
+          id: 'verbal',
+          name: 'Aptitud verbal',
+          color: '#7C3AED',
+          bg: '#F5F3FF',
+          desc: 'Facilidad para comprender, expresar y comunicar ideas mediante palabras habladas o escritas.',
+          examples: 'Explicar algo con claridad, comprender lecturas, escribir mensajes claros o contar historias.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+        },
+        {
+          id: 'espacial',
+          name: 'Aptitud espacial',
+          color: '#06B6D4',
+          bg: '#ECFEFF',
+          desc: 'Facilidad para imaginar, visualizar y comprender formas, espacios, distancias y objetos.',
+          examples: 'Interpretar mapas, imaginar cómo quedaría un mueble en una habitación o armar figuras.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>'
+        },
+        {
+          id: 'mecanica',
+          name: 'Aptitud mecánica y práctica',
+          color: '#0D9488',
+          bg: '#F0FDFA',
+          desc: 'Facilidad para comprender cómo funcionan las cosas, manipular objetos y encontrar soluciones prácticas.',
+          examples: 'Reparar objetos cotidianos, ensamblar piezas, ajustar dispositivos o utilizar herramientas.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+        },
+        {
+          id: 'artistica',
+          name: 'Aptitud artística y creativa',
+          color: '#FF6B6B',
+          bg: '#FFF1F2',
+          desc: 'Facilidad para crear, imaginar, combinar elementos y expresar ideas de manera original.',
+          examples: 'Dibujar, diseñar, crear contenidos digitales, componer música o inventar historias.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>'
+        },
+        {
+          id: 'social',
+          name: 'Aptitud social y comunicativa',
+          color: '#F59E0B',
+          bg: '#FFFBEB',
+          desc: 'Facilidad para interactuar, comprender a otras personas, escuchar con atención y comunicarse.',
+          examples: 'Facilitar conversaciones, colaborar en equipo, acompañar o ayudar a resolver desacuerdos.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'
+        },
+        {
+          id: 'organizativa',
+          name: 'Aptitud organizativa',
+          color: '#2563EB',
+          bg: '#EFF6FF',
+          desc: 'Facilidad para ordenar información, planear actividades, establecer prioridades y coordinar tareas.',
+          examples: 'Organizar un evento, distribuir actividades en un grupo o planear un proyecto paso a paso.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+        },
+        {
+          id: 'cientifica',
+          name: 'Aptitud científica e investigativa',
+          color: '#7C3AED',
+          bg: '#F5F3FF',
+          desc: 'Facilidad para observar, analizar, formular preguntas, encontrar relaciones y buscar explicaciones.',
+          examples: 'Investigar un tema, analizar información, observar detalles clave o comparar datos.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+        },
+        {
+          id: 'corporal',
+          name: 'Aptitud corporal y motriz',
+          color: '#0D9488',
+          bg: '#F0FDFA',
+          desc: 'Facilidad para coordinar movimientos, controlar el cuerpo y realizar actividades físicas o manuales.',
+          examples: 'Bailar, practicar deportes, hacer manualidades o realizar movimientos precisos.',
+          icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2"/><path d="m6 10 6 2 6-2"/><path d="M12 12v5"/><path d="m9 21 3-4 3 4"/></svg>'
+        }
+      ];
+
+      // Estación 3: Situaciones cotidianas para asociar aptitudes
+      const S3_SCENARIOS = [
+        {
+          id: 'sc1',
+          title: 'Organizar un viaje con amigos',
+          desc: 'Acordar el destino, calcular el presupuesto entre todos, revisar rutas en el mapa y coordinar horarios y tareas.',
+          note: '¡Excelente observación! Organizar un viaje suele combinar aptitud organizativa, numérica, social-comunicativa y espacial para ubicarse en las rutas.'
+        },
+        {
+          id: 'sc2',
+          title: 'Preparar una receta nueva',
+          desc: 'Medir ingredientes, seguir pasos en orden, ajustar tiempos y probar combinaciones originales para darle tu toque.',
+          note: '¡Muy bien visto! Cocinar algo nuevo mezcla aptitud numérica (medidas y tiempos), organizativa, artística-creativa, corporal-motriz y científica (observar y ajustar).'
+        },
+        {
+          id: 'sc3',
+          title: 'Arreglar una bicicleta',
+          desc: 'Observar qué pieza falla, entender cómo funciona el mecanismo, imaginar cómo encaja cada parte y usar herramientas con precisión.',
+          note: '¡Gran análisis! Reparar una bicicleta activa la aptitud mecánica y práctica, científica-investigativa, espacial y corporal-motriz al mismo tiempo.'
+        },
+        {
+          id: 'sc4',
+          title: 'Crear un video o una presentación',
+          desc: 'Investigar un tema, estructurar el guion, diseñar recursos visuales atractivos y comunicar el mensaje con claridad.',
+          note: '¡Así es! Un video o presentación integra aptitud artística y creativa, verbal, científica-investigativa, organizativa y social-comunicativa.'
+        }
+      ];
+
+      // Estación 4: Categorías del mapa personal
+      const MAP_CATEGORIES = [
+        { key: 'recognize', label: 'Reconozco en mí', prompt: '¿Cuáles de estas aptitudes reconoces presentes en tu vida?' },
+        { key: 'developed', label: 'Más desarrolladas', prompt: '¿Cuáles sientes que tienes más desarrolladas actualmente?' },
+        { key: 'frequent', label: 'Uso con frecuencia', prompt: '¿Cuáles utilizas con mayor frecuencia en tu día a día?' },
+        { key: 'learning', label: 'Estoy aprendiendo', prompt: '¿Cuáles estás aprendiendo o practicando en este momento?' },
+        { key: 'explore', label: 'Quiero explorar', prompt: '¿Cuáles te gustaría explorar o fortalecer más adelante?' }
+      ];
+
+      // Estación 4: Preguntas de evidencias
+      const EVIDENCE_QUESTIONS = [
+        { id: 'ev1', label: '¿Qué actividades he aprendido a hacer con facilidad?' },
+        { id: 'ev2', label: '¿Qué cosas suelo resolver bien?' },
+        { id: 'ev3', label: '¿En qué situaciones otras personas me han pedido ayuda?' },
+        { id: 'ev4', label: '¿Qué logros he conseguido gracias a mis capacidades?' },
+        { id: 'ev5', label: '¿Qué actividades disfruto porque siento que puedo realizarlas bien?' },
+        { id: 'ev6', label: '¿Qué he aprendido a hacer que antes me parecía difícil?' }
+      ];
+
+      // Estación 5: Acciones concretas sugeridas
+      const CONCRETE_ACTIONS = [
+        'Practicar 15 minutos al día',
+        'Pedir orientación a alguien con experiencia',
+        'Ver un tutorial y aplicarlo',
+        'Unirme a un proyecto o actividad',
+        'Llevar un registro semanal de mis avances',
+        'Probar un reto pequeño sin buscar perfección'
+      ];
+
+      // Preguntas sorpresa "Una pausa para reconocerme"
+      const PAUSE_QUESTIONS = [
+        '¿Qué actividad se me facilita y antes no había notado?',
+        '¿Qué he aprendido con la práctica que antes creía muy difícil?',
+        '¿Qué capacidad me gustaría descubrir en los próximos meses?',
+        '¿En qué momento reciente me sentí orgulloso/a de cómo resolví algo?',
+        '¿Qué habilidad cotidiana uso casi sin darme cuenta?'
+      ];
+
+      /* ======================================================================
+         2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA (localStorage)
+         ====================================================================== */
+      function getDefaultState() {
+        return {
+          currentStation: 'welcome',
+          visited: ['welcome'],
+          s1Selected: [],
+          s2Ladder: {}, // { cap1: 'easy' | 'growing' | 'explore' }
+          s3Expanded: ['numerica'],
+          s3Assoc: { sc1: [], sc2: [], sc3: [], sc4: [] },
+          s4ActiveTab: 'recognize',
+          s4Map: {
+            recognize: [],
+            developed: [],
+            frequent: [],
+            learning: [],
+            explore: []
+          },
+          s4Evidences: {
+            ev1: { text: '', tags: [] },
+            ev2: { text: '', tags: [] },
+            ev3: { text: '', tags: [] },
+            ev4: { text: '', tags: [] },
+            ev5: { text: '', tags: [] },
+            ev6: { text: '', tags: [] }
+          },
+          s4Others: { q1: '', q2: '', q3: '' },
+          s5Challenge: {
+            aptitude: '',
+            customAptitude: '',
+            why: '',
+            need: '',
+            experience: '',
+            step: '',
+            action: '',
+            commitment: ''
+          },
+          closingPhrases: { p1: '', p2: '', p3: '', p4: '' },
+          pauseIndex: 0,
+          pauseNotes: {}
+        };
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            s3Assoc: { ...def.s3Assoc, ...(parsed.s3Assoc || {}) },
+            s4Map: { ...def.s4Map, ...(parsed.s4Map || {}) },
+            s4Evidences: { ...def.s4Evidences, ...(parsed.s4Evidences || {}) },
+            s4Others: { ...def.s4Others, ...(parsed.s4Others || {}) },
+            s5Challenge: { ...def.s5Challenge, ...(parsed.s5Challenge || {}) },
+            closingPhrases: { ...def.closingPhrases, ...(parsed.closingPhrases || {}) },
+            pauseNotes: { ...(parsed.pauseNotes || {}) }
+          };
+        } catch (err) {
+          return getDefaultState();
+        }
+      }
+
+      function saveState(showNotify) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Si el almacenamiento local está bloqueado, la app sigue funcionando en memoria
+        }
+        updateProgressUI();
+        if (showNotify) {
+          showToast('Progreso guardado');
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = '✓ ' + msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function getAptitudeById(id) {
+        return APTITUDE_FAMILIES.find(f => f.id === id);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ======================================================================
+         3. NAVEGACIÓN Y BARRA DE PROGRESO
+         ====================================================================== */
+      function renderJourneyNav() {
+        const nav = document.getElementById('journey-nav');
+        nav.innerHTML = STATIONS.map((st, idx) => {
+          const isActive = state.currentStation === st.id;
+          const isVisited = state.visited.includes(st.id);
+          const badgeContent = st.id === 'welcome' ? '⌂' : (st.id === 'final' ? '★' : idx);
+          return `
+            <button type="button"
+              class="step-pill ${isActive ? 'active' : ''} ${isVisited ? 'visited' : ''}"
+              data-goto="${st.id}"
+              aria-current="${isActive ? 'step' : 'false'}">
+              <span class="step-num">${badgeContent}</span>
+              <span>${st.short}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function updateProgressUI() {
+        // Calculamos progreso en función de estaciones exploradas y actividades tocadas (sin calificar)
+        let milestones = 0;
+        const totalMilestones = 7;
+        if (state.visited.includes('s1') || state.s1Selected.length > 0) milestones++;
+        if (state.visited.includes('s2') || Object.keys(state.s2Ladder).length > 0) milestones++;
+        if (state.visited.includes('s3')) milestones++;
+        if (state.visited.includes('s4')) milestones++;
+        if (state.visited.includes('s5')) milestones++;
+        if (state.visited.includes('final')) milestones++;
+        const hasAnyActivity =
+          state.s1Selected.length > 0 ||
+          Object.keys(state.s2Ladder).length > 0 ||
+          Object.values(state.s4Map).some(arr => arr.length > 0) ||
+          Boolean(state.s5Challenge.aptitude);
+        if (hasAnyActivity) milestones++;
+
+        const pct = Math.min(100, Math.round((milestones / totalMilestones) * 100));
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = pct + '% explorado';
+
+        // Actualizar botón de bienvenida si ya hay progreso
+        const hasProgress = state.visited.length > 1 || hasAnyActivity;
+        const startLabel = document.getElementById('start-btn-label');
+        const shortcutBtn = document.getElementById('btn-go-final-shortcut');
+        if (startLabel) {
+          startLabel.textContent = hasProgress ? 'Continuar mi viaje' : 'Comenzar el viaje';
+        }
+        if (shortcutBtn) {
+          shortcutBtn.style.display = hasProgress ? 'inline-flex' : 'none';
+        }
+      }
+
+      function goToStation(stationId) {
+        if (!STATIONS.some(s => s.id === stationId)) return;
+        state.currentStation = stationId;
+        if (!state.visited.includes(stationId)) {
+          state.visited.push(stationId);
+        }
+
+        document.querySelectorAll('.station-view').forEach(sec => {
+          sec.classList.toggle('active', sec.id === 'view-' + stationId);
+        });
+
+        if (stationId === 'final') {
+          renderFinalDashboard();
+        }
+
+        renderJourneyNav();
+        saveState(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         4. ESTACIÓN 1: ¿TE HA PASADO QUE...?
+         ====================================================================== */
+      function renderS1() {
+        const container = document.getElementById('s1-situations-container');
+        container.innerHTML = S1_SITUATIONS.map(item => {
+          const selected = state.s1Selected.includes(item.id);
+          return `
+            <button type="button" class="situation-card ${selected ? 'selected' : ''}" data-s1-id="${item.id}" aria-pressed="${selected}">
+              <span class="sit-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span class="sit-text">${item.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        const fb = document.getElementById('s1-feedback');
+        if (state.s1Selected.length > 0) {
+          const chosen = S1_SITUATIONS.filter(s => state.s1Selected.includes(s.id));
+          const listHtml = chosen.map(c => `<li><strong>${c.related}</strong></li>`).join('');
+          fb.style.display = 'block';
+          fb.innerHTML = `
+            <h4>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ¡Buen comienzo! Aquí hay pistas de tus aptitudes
+            </h4>
+            <p style="font-size:0.9rem; margin-bottom:0.45rem;">
+              Las situaciones que elegiste suelen relacionarse con capacidades como:
+            </p>
+            <ul style="padding-left:1.2rem; font-size:0.88rem; margin-bottom:0.45rem;">${listHtml}</ul>
+            <p style="font-size:0.86rem;">
+              Más adelante en el recorrido conocerás cada familia en detalle. Y si hubo alguna que no elegiste, recuerda: siempre puedes explorarla y desarrollarla.
+            </p>
+          `;
+        } else {
+          fb.style.display = 'none';
+        }
+      }
+
+      /* ======================================================================
+         5. ESTACIÓN 2: MI ESCALERA DE DESARROLLO
+         ====================================================================== */
+      function renderS2() {
+        const container = document.getElementById('s2-ladder-container');
+        container.innerHTML = S2_CAPACITIES.map(cap => {
+          const current = state.s2Ladder[cap.id] || '';
+          return `
+            <div class="ladder-item">
+              <div class="ladder-item-title">${cap.text}</div>
+              <div class="level-pills" role="group" aria-label="Nivel para ${cap.text}">
+                <button type="button" class="level-pill ${current === 'easy' ? 'active-easy' : ''}" data-cap="${cap.id}" data-lvl="easy">Se me facilita</button>
+                <button type="button" class="level-pill ${current === 'growing' ? 'active-growing' : ''}" data-cap="${cap.id}" data-lvl="growing">Estoy desarrollándola</button>
+                <button type="button" class="level-pill ${current === 'explore' ? 'active-explore' : ''}" data-cap="${cap.id}" data-lvl="explore">Quiero explorarla</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const assignedCount = Object.keys(state.s2Ladder).length;
+        const summaryWrap = document.getElementById('s2-summary-wrap');
+        if (assignedCount === 0) {
+          summaryWrap.style.display = 'none';
+          return;
+        }
+
+        summaryWrap.style.display = 'block';
+        const groups = { easy: [], growing: [], explore: [] };
+        S2_CAPACITIES.forEach(cap => {
+          const lvl = state.s2Ladder[cap.id];
+          if (lvl && groups[lvl]) groups[lvl].push(cap.text);
+        });
+
+        const grid = document.getElementById('s2-summary-grid');
+        grid.innerHTML = `
+          <div class="ladder-col" style="border-top: 3px solid var(--teal);">
+            <h4 style="color:#0F766E;">Se me facilita <span>(${groups.easy.length})</span></h4>
+            <div class="mini-chip-list">
+              ${groups.easy.length ? groups.easy.map(t => `<span class="mini-chip" style="background:var(--teal-soft);color:#0F766E;">${t}</span>`).join('') : '<span class="empty-state">Aún sin asignar</span>'}
+            </div>
+          </div>
+          <div class="ladder-col" style="border-top: 3px solid var(--blue);">
+            <h4 style="color:#1D4ED8;">Estoy desarrollándola <span>(${groups.growing.length})</span></h4>
+            <div class="mini-chip-list">
+              ${groups.growing.length ? groups.growing.map(t => `<span class="mini-chip" style="background:var(--blue-soft);color:#1D4ED8;">${t}</span>`).join('') : '<span class="empty-state">Aún sin asignar</span>'}
+            </div>
+          </div>
+          <div class="ladder-col" style="border-top: 3px solid var(--violet);">
+            <h4 style="color:#6D28D9;">Quiero explorarla <span>(${groups.explore.length})</span></h4>
+            <div class="mini-chip-list">
+              ${groups.explore.length ? groups.explore.map(t => `<span class="mini-chip" style="background:var(--violet-soft);color:#6D28D9;">${t}</span>`).join('') : '<span class="empty-state">Aún sin asignar</span>'}
+            </div>
+          </div>
+        `;
+
+        const fb = document.getElementById('s2-feedback');
+        fb.innerHTML = `
+          <h4>Tu escalera está en movimiento</h4>
+          <p style="font-size:0.9rem;">
+            Has ubicado <strong>${assignedCount} de ${S2_CAPACITIES.length}</strong> capacidades. Reconocer lo que hoy se te facilita te da confianza, y reconocer lo que estás desarrollando o quieres explorar te muestra oportunidades reales de crecimiento. Con práctica y curiosidad, cualquier peldaño puede subir.
+          </p>
+        `;
+      }
+
+      /* ======================================================================
+         6. ESTACIÓN 3: 9 FAMILIAS Y ASOCIACIÓN COTIDIANA
+         ====================================================================== */
+      function renderS3Families() {
+        const container = document.getElementById('s3-families-container');
+        container.innerHTML = APTITUDE_FAMILIES.map(fam => {
+          const isExpanded = state.s3Expanded.includes(fam.id);
+          return `
+            <article class="family-card ${isExpanded ? 'expanded' : ''}">
+              <button type="button" class="family-header" data-toggle-fam="${fam.id}" aria-expanded="${isExpanded}">
+                <span class="family-icon" style="background:${fam.bg}; color:${fam.color};" aria-hidden="true">${fam.icon}</span>
+                <span class="family-title-wrap">
+                  <span class="family-title">${fam.name}</span>
+                  <span class="family-hint">${isExpanded ? 'Ocultar detalles' : 'Toca para explorar'}</span>
+                </span>
+                <svg class="family-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="family-body">
+                <p class="family-desc">${fam.desc}</p>
+                <div class="family-examples"><strong>Ejemplos cotidianos:</strong> ${fam.examples}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const btnAll = document.getElementById('btn-toggle-all-families');
+        if (btnAll) {
+          btnAll.textContent = state.s3Expanded.length === APTITUDE_FAMILIES.length ? 'Contraer todas' : 'Desplegar todas';
+        }
+      }
+
+      function renderS3Scenarios() {
+        const container = document.getElementById('s3-assoc-container');
+        container.innerHTML = S3_SCENARIOS.map(sc => {
+          const chosen = state.s3Assoc[sc.id] || [];
+          const chips = APTITUDE_FAMILIES.map(fam => {
+            const sel = chosen.includes(fam.id);
+            return `
+              <button type="button" class="select-chip ${sel ? 'selected' : ''}" data-sc="${sc.id}" data-fam="${fam.id}" aria-pressed="${sel}">
+                ${fam.name.replace('Aptitud ', '')}
+              </button>
+            `;
+          }).join('');
+
+          const fbHtml = chosen.length > 0
+            ? `<div class="feedback-box" style="margin-top:0.85rem;">
+                 <h4>Una misma situación combina varias aptitudes</h4>
+                 <p style="font-size:0.88rem;">Elegiste <strong>${chosen.length}</strong> ${chosen.length === 1 ? 'aptitud' : 'aptitudes'}. ${sc.note}</p>
+               </div>`
+            : '';
+
+          return `
+            <div class="assoc-card">
+              <h4 class="assoc-title">${sc.title}</h4>
+              <p class="assoc-desc">${sc.desc}</p>
+              <div class="chip-selector">${chips}</div>
+              ${fbHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ======================================================================
+         7. ESTACIÓN 4: MI MAPA, EVIDENCIAS Y LO QUE OTROS RECONOCEN
+         ====================================================================== */
+      function renderS4Map() {
+        const tabsEl = document.getElementById('s4-map-tabs');
+        tabsEl.innerHTML = MAP_CATEGORIES.map(cat => {
+          const count = (state.s4Map[cat.key] || []).length;
+          const active = state.s4ActiveTab === cat.key;
+          return `
+            <button type="button" class="map-tab-btn ${active ? 'active' : ''}" data-map-tab="${cat.key}" role="tab" aria-selected="${active}">
+              <span>${cat.label}</span>
+              <span class="count-badge">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        const activeCat = MAP_CATEGORIES.find(c => c.key === state.s4ActiveTab) || MAP_CATEGORIES[0];
+        const selectedIds = state.s4Map[activeCat.key] || [];
+        const panel = document.getElementById('s4-map-panel');
+
+        panel.innerHTML = `
+          <p class="map-panel-prompt">${activeCat.prompt}</p>
+          <div class="apt-toggle-grid">
+            ${APTITUDE_FAMILIES.map(fam => {
+              const sel = selectedIds.includes(fam.id);
+              return `
+                <button type="button" class="apt-toggle-card ${sel ? 'selected' : ''}" data-map-toggle="${fam.id}" aria-pressed="${sel}">
+                  <span class="family-icon" style="width:34px;height:34px;border-radius:9px;background:${fam.bg};color:${fam.color};">${fam.icon}</span>
+                  <span class="apt-name">${fam.name}</span>
+                  <span class="sit-check" style="${sel ? 'background:var(--violet);border-color:var(--violet);color:#fff;' : ''}" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        const totalMarked = Object.values(state.s4Map).reduce((acc, arr) => acc + arr.length, 0);
+        const fb = document.getElementById('s4-map-feedback');
+        if (totalMarked > 0) {
+          fb.style.display = 'block';
+          fb.innerHTML = `
+            <h4>Tu mapa personal está tomando forma</h4>
+            <p style="font-size:0.89rem;">Recuerda que una misma aptitud puede aparecer en varias pestañas (por ejemplo, algo que reconoces en ti y que también usas con frecuencia o quieres fortalecer aún más).</p>
+          `;
+        } else {
+          fb.style.display = 'none';
+        }
+      }
+
+      function renderS4Evidences() {
+        const container = document.getElementById('s4-evidences-container');
+        container.innerHTML = EVIDENCE_QUESTIONS.map(q => {
+          const item = state.s4Evidences[q.id] || { text: '', tags: [] };
+          const tagChips = APTITUDE_FAMILIES.map(fam => {
+            const sel = item.tags.includes(fam.id);
+            return `
+              <button type="button" class="select-chip ${sel ? 'selected' : ''}" data-ev-tag="${q.id}" data-fam="${fam.id}" aria-pressed="${sel}">
+                ${fam.name.replace('Aptitud ', '')}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="evidence-card">
+              <label class="field-label" for="input-${q.id}">${q.label} <span class="field-hint">(Opcional)</span></label>
+              <textarea id="input-${q.id}" data-ev-text="${q.id}" placeholder="Escribe un ejemplo o situación real...">${escapeHtml(item.text)}</textarea>
+              <span class="evidence-tags-label">¿Con qué aptitud(es) se relaciona esta experiencia?</span>
+              <div class="chip-selector">${tagChips}</div>
+            </div>
+          `;
+        }).join('');
+
+        // Sincronizar campos de "Lo que otros reconocen en mí"
+        document.getElementById('other-q1').value = state.s4Others.q1 || '';
+        document.getElementById('other-q2').value = state.s4Others.q2 || '';
+        document.getElementById('other-q3').value = state.s4Others.q3 || '';
+      }
+
+      /* ======================================================================
+         8. ESTACIÓN 5: MI PRÓXIMO RETO
+         ====================================================================== */
+      function getChosenChallengeName() {
+        const ch = state.s5Challenge;
+        if (!ch.aptitude) return '';
+        if (ch.aptitude === 'custom') {
+          return (ch.customAptitude || '').trim() || 'Capacidad personalizada';
+        }
+        const fam = getAptitudeById(ch.aptitude);
+        return fam ? fam.name : ch.aptitude;
+      }
+
+      function updateS5Feedback() {
+        const fb = document.getElementById('s5-feedback');
+        if (!fb) return;
+        const chosen = getChosenChallengeName();
+        const hasStep = Boolean((state.s5Challenge.step || '').trim());
+        const hasAction = Boolean(state.s5Challenge.action);
+
+        if (chosen || hasStep || hasAction) {
+          fb.style.display = 'block';
+          fb.innerHTML = `
+            <h4>¡Gran paso hacia tu siguiente nivel!</h4>
+            <p style="font-size:0.9rem;">
+              ${chosen ? `Elegiste trabajar en <strong>${escapeHtml(chosen)}</strong>. ` : ''}
+              ${hasAction ? `Tu acción elegida (<em>${escapeHtml(state.s5Challenge.action)}</em>) es un punto de partida concreto y realista. ` : ''}
+              Recuerda que fortalecer una aptitud es un proceso gradual: cada pequeño avance cuenta.
+            </p>
+          `;
+        } else {
+          fb.style.display = 'none';
+        }
+      }
+
+      function renderS5() {
+        const select = document.getElementById('s5-apt-select');
+        select.innerHTML =
+          '<option value="">Selecciona una familia de aptitudes...</option>' +
+          APTITUDE_FAMILIES.map(f => `<option value="${f.id}">${f.name}</option>`).join('') +
+          '<option value="custom">Otra capacidad específica (personalizada)</option>';
+
+        select.value = state.s5Challenge.aptitude || '';
+        document.getElementById('s5-custom-wrap').style.display = select.value === 'custom' ? 'block' : 'none';
+        document.getElementById('s5-custom-apt').value = state.s5Challenge.customAptitude || '';
+        document.getElementById('s5-why').value = state.s5Challenge.why || '';
+        document.getElementById('s5-need').value = state.s5Challenge.need || '';
+        document.getElementById('s5-exp').value = state.s5Challenge.experience || '';
+        document.getElementById('s5-step').value = state.s5Challenge.step || '';
+        document.getElementById('s5-commitment').value = state.s5Challenge.commitment || '';
+
+        const chipsContainer = document.getElementById('s5-action-chips');
+        chipsContainer.innerHTML = CONCRETE_ACTIONS.map(act => {
+          const sel = state.s5Challenge.action === act;
+          return `
+            <button type="button" class="action-chip ${sel ? 'selected' : ''}" data-s5-action="${escapeHtml(act)}" aria-pressed="${sel}">
+              ${escapeHtml(act)}
+            </button>
+          `;
+        }).join('');
+
+        updateS5Feedback();
+      }
+
+      /* ======================================================================
+         9. EXPERIENCIA FINAL: TABLERO PERSONALIZADO Y DESCARGA PNG
+         ====================================================================== */
+      function renderFinalDashboard() {
+        const grid = document.getElementById('final-dashboard-grid');
+
+        const renderChipList = (ids, bg, color) => {
+          if (!ids || ids.length === 0) {
+            return '<p class="empty-state">Aún sin seleccionar. Puedes volver a la Estación 4 cuando quieras.</p>';
+          }
+          return `<div class="mini-chip-list">${ids.map(id => {
+            const fam = getAptitudeById(id);
+            const name = fam ? fam.name : id;
+            return `<span class="mini-chip" style="background:${bg}; color:${color};">${escapeHtml(name)}</span>`;
+          }).join('')}</div>`;
+        };
+
+        // Combinar lo marcado en Estación 4 con lo que se facilitó en Estación 2 si aplica
+        grid.innerHTML = `
+          <div class="dash-card accent-blue">
+            <h3>Aptitudes que reconozco en mí</h3>
+            ${renderChipList(state.s4Map.recognize, 'var(--blue-soft)', 'var(--blue)')}
+          </div>
+          <div class="dash-card accent-teal">
+            <h3>Más desarrolladas actualmente</h3>
+            ${renderChipList(state.s4Map.developed, 'var(--teal-soft)', '#0F766E')}
+          </div>
+          <div class="dash-card accent-violet">
+            <h3>Utilizo con frecuencia</h3>
+            ${renderChipList(state.s4Map.frequent, 'var(--violet-soft)', 'var(--violet)')}
+          </div>
+          <div class="dash-card accent-amber">
+            <h3>Estoy desarrollando / aprendiendo</h3>
+            ${renderChipList(state.s4Map.learning, 'var(--amber-soft)', '#B45309')}
+          </div>
+          <div class="dash-card accent-coral" style="grid-column: 1 / -1;">
+            <h3>Deseo explorar o fortalecer</h3>
+            ${renderChipList(state.s4Map.explore, 'var(--coral-soft)', '#E11D48')}
+          </div>
+        `;
+
+        // Evidencias y pistas de otras personas
+        const evBody = document.getElementById('final-evidences-body');
+        const filledEv = EVIDENCE_QUESTIONS
+          .map(q => ({
+            label: q.label,
+            text: ((state.s4Evidences[q.id] || {}).text || '').trim(),
+            tags: (state.s4Evidences[q.id] || {}).tags || []
+          }))
+          .filter(item => item.text.length > 0);
+
+        const otherEntries = [
+          { label: 'Lo que suelen decirme que hago bien', text: (state.s4Others.q1 || '').trim() },
+          { label: 'Actividades para las que buscan mi ayuda', text: (state.s4Others.q2 || '').trim() },
+          { label: 'Capacidades que otras personas han destacado', text: (state.s4Others.q3 || '').trim() }
+        ].filter(item => item.text.length > 0);
+
+        if (filledEv.length === 0 && otherEntries.length === 0) {
+          evBody.innerHTML = '<p class="empty-state">Todavía no has registrado experiencias o pistas. Puedes agregarlas en la Estación 4 en cualquier momento.</p>';
+        } else {
+          let html = '';
+          filledEv.forEach(item => {
+            const tagsHtml = item.tags.length
+              ? `<div class="mini-chip-list" style="margin-top:0.45rem;">${item.tags.map(tid => {
+                  const fam = getAptitudeById(tid);
+                  return `<span class="mini-chip" style="background:var(--blue-soft);color:var(--blue);font-size:0.75rem;">${escapeHtml(fam ? fam.name : tid)}</span>`;
+                }).join('')}</div>`
+              : '';
+            html += `
+              <div class="evidence-summary-item">
+                <strong>${escapeHtml(item.label)}</strong>
+                <p>${escapeHtml(item.text)}</p>
+                ${tagsHtml}
+              </div>
+            `;
+          });
+          otherEntries.forEach(item => {
+            html += `
+              <div class="evidence-summary-item" style="background:var(--amber-soft); border-color:var(--amber-border);">
+                <strong style="color:#B45309;">${escapeHtml(item.label)}</strong>
+                <p>${escapeHtml(item.text)}</p>
+              </div>
+            `;
+          });
+          evBody.innerHTML = html;
+        }
+
+        // Resumen del próximo reto (Estación 5)
+        const chBody = document.getElementById('final-challenge-body');
+        const ch = state.s5Challenge;
+        const chosenName = getChosenChallengeName();
+        const hasChallengeData = Boolean(
+          chosenName ||
+          (ch.why || '').trim() ||
+          (ch.need || '').trim() ||
+          (ch.experience || '').trim() ||
+          (ch.step || '').trim() ||
+          ch.action ||
+          (ch.commitment || '').trim()
+        );
+
+        if (!hasChallengeData) {
+          chBody.innerHTML = '<p class="empty-state">Aún no has definido tu próximo reto. Puedes elegir una aptitud y tu primer paso en la Estación 5.</p>';
+        } else {
+          const rows = [
+            { k: 'Aptitud elegida para fortalecer', v: chosenName },
+            { k: 'Por qué me gustaría fortalecerla', v: (ch.why || '').trim() },
+            { k: 'Qué necesito aprender o practicar', v: (ch.need || '').trim() },
+            { k: 'Actividad o experiencia de apoyo', v: (ch.experience || '').trim() },
+            { k: 'Pequeño paso para comenzar', v: (ch.step || '').trim() },
+            { k: 'Acción concreta elegida', v: ch.action },
+            { k: 'Mi compromiso personal', v: (ch.commitment || '').trim() }
+          ].filter(r => Boolean(r.v));
+
+          chBody.innerHTML = rows.map(r => `
+            <div class="evidence-summary-item">
+              <strong>${escapeHtml(r.k)}</strong>
+              <p>${escapeHtml(r.v)}</p>
+            </div>
+          `).join('');
+        }
+
+        // Sincronizar frases de cierre
+        document.getElementById('close-p1').value = state.closingPhrases.p1 || '';
+        document.getElementById('close-p2').value = state.closingPhrases.p2 || '';
+        document.getElementById('close-p3').value = state.closingPhrases.p3 || '';
+        document.getElementById('close-p4').value = state.closingPhrases.p4 || '';
+      }
+
+      // Generación directa de imagen PNG del tablero personalizado usando HTML5 Canvas nativo
+      function downloadMapAsPNG() {
+        try {
+          const width = 1200;
+          const pad = 56;
+          const contentW = width - pad * 2;
+          const fontBase = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+
+          const namesOf = (ids) =>
+            ids && ids.length
+              ? ids.map(id => (getAptitudeById(id) || {}).name || id).join('  •  ')
+              : 'Aún sin seleccionar (puedes completarlo en cualquier momento)';
+
+          const chosenName = getChosenChallengeName();
+          const ch = state.s5Challenge;
+
+          const filledEvidences = EVIDENCE_QUESTIONS
+            .map(q => ({ q: q.label, t: (state.s4Evidences[q.id] || {}).text || '' }))
+            .filter(x => x.t.trim())
+            .slice(0, 4);
+
+          const closingList = [
+            { label: 'Hoy reconozco que se me facilita:', val: state.closingPhrases.p1 },
+            { label: 'Una capacidad que antes no había valorado es:', val: state.closingPhrases.p2 },
+            { label: 'Una aptitud que quiero seguir desarrollando es:', val: state.closingPhrases.p3 },
+            { label: 'Para fortalecerla puedo comenzar por:', val: state.closingPhrases.p4 }
+          ].filter(item => item.val && item.val.trim());
+
+          // Canvas temporal para medir líneas con exactitud
+          const measureCanvas = document.createElement('canvas');
+          const mctx = measureCanvas.getContext('2d');
+
+          function wrapLines(ctx, text, maxWidth, font) {
+            ctx.font = font;
+            const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ');
+            const lines = [];
+            let current = '';
+            for (let i = 0; i < words.length; i++) {
+              const test = current ? current + ' ' + words[i] : words[i];
+              if (ctx.measureText(test).width > maxWidth && current) {
+                lines.push(current);
+                current = words[i];
+              } else {
+                current = test;
+              }
+            }
+            if (current) lines.push(current);
+            return lines.length ? lines : [''];
+          }
+
+          function roundRectPath(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+          }
+
+          // Bloques de contenido que dibujaremos verticalmente
+          const sections = [
+            {
+              title: '1. Panorama de mis aptitudes',
+              accent: '#2563EB',
+              items: [
+                { k: 'Reconozco en mí', v: namesOf(state.s4Map.recognize) },
+                { k: 'Más desarrolladas actualmente', v: namesOf(state.s4Map.developed) },
+                { k: 'Utilizo con frecuencia', v: namesOf(state.s4Map.frequent) },
+                { k: 'Estoy desarrollando / aprendiendo', v: namesOf(state.s4Map.learning) },
+                { k: 'Deseo explorar o fortalecer', v: namesOf(state.s4Map.explore) }
+              ]
+            },
+            {
+              title: '2. Experiencias que respaldan mis capacidades',
+              accent: '#0D9488',
+              items: filledEvidences.length
+                ? filledEvidences.map(e => ({ k: e.q, v: e.t.trim() }))
+                : [{ k: 'Mis evidencias', v: 'Puedes agregar experiencias cotidianas en la Estación 4 cuando lo desees.' }]
+            },
+            {
+              title: '3. Mi próximo reto de crecimiento',
+              accent: '#7C3AED',
+              items: [
+                { k: 'Aptitud elegida', v: chosenName || 'Por definir en la Estación 5' },
+                ...(ch.step && ch.step.trim() ? [{ k: 'Pequeño paso para comenzar', v: ch.step.trim() }] : []),
+                ...(ch.action ? [{ k: 'Acción concreta', v: ch.action }] : []),
+                ...(ch.commitment && ch.commitment.trim() ? [{ k: 'Compromiso personal', v: ch.commitment.trim() }] : [])
+              ]
+            }
+          ];
+
+          if (closingList.length > 0) {
+            sections.push({
+              title: '4. Lo que descubro sobre mis capacidades',
+              accent: '#F97316',
+              items: closingList.map(c => ({ k: c.label, v: c.val.trim() }))
+            });
+          }
+
+          // Calcular altura total dinámica
+          const headerH = 205;
+          const quoteText = '«Conocer tus aptitudes es reconocer parte de lo que puedes hacer, aprender y construir. No son límites ni etiquetas que determinen quién eres. Son capacidades que puedes seguir descubriendo y desarrollando a lo largo de tu vida».';
+          const quoteLines = wrapLines(mctx, quoteText, contentW - 72, '600 22px ' + fontBase);
+          const quoteBoxH = 60 + quoteLines.length * 32;
+
+          let totalH = headerH + 40;
+          const measuredSections = sections.map(sec => {
+            let boxH = 68;
+            const preparedItems = sec.items.map(it => {
+              const vLines = wrapLines(mctx, it.v, contentW - 64, '400 20px ' + fontBase);
+              const itemH = 26 + vLines.length * 28 + 14;
+              boxH += itemH;
+              return { k: it.k, vLines, itemH };
+            });
+            boxH += 16;
+            totalH += boxH + 26;
+            return { ...sec, preparedItems, boxH };
+          });
+
+          totalH += quoteBoxH + 64;
+
+          // Crear canvas final (escala 1.5x para nitidez en celulares y escritorio)
+          const scale = 1.5;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(width * scale);
+          canvas.height = Math.round(totalH * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+
+          // Fondo general luminoso
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(0, 0, width, totalH);
+
+          // Encabezado con degradado
+          const headGrad = ctx.createLinearGradient(0, 0, width, headerH);
+          headGrad.addColorStop(0, '#2563EB');
+          headGrad.addColorStop(0.55, '#7C3AED');
+          headGrad.addColorStop(1, '#06B6D4');
+          ctx.fillStyle = headGrad;
+          ctx.fillRect(0, 0, width, headerH);
+
+          // Etiqueta superior
+          roundRectPath(ctx, pad, 34, 240, 34, 17);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 14px ' + fontBase;
+          ctx.fillText('RESUMEN PERSONALIZADO', pad + 22, 56);
+
+          // Título principal
+          ctx.font = '800 34px ' + fontBase;
+          ctx.fillText('Mi mapa de aptitudes', pad, 114);
+          ctx.font = '500 21px ' + fontBase;
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillText('Lo que reconozco y puedo desarrollar', pad, 152);
+
+          // Dibujar secciones
+          let y = headerH + 34;
+          measuredSections.forEach(sec => {
+            // Tarjeta blanca
+            roundRectPath(ctx, pad, y, contentW, sec.boxH, 20);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.stroke();
+
+            // Franja lateral de color
+            roundRectPath(ctx, pad, y, 8, sec.boxH, 4);
+            ctx.fillStyle = sec.accent;
+            ctx.fill();
+
+            // Título de sección
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '700 23px ' + fontBase;
+            ctx.fillText(sec.title, pad + 32, y + 44);
+
+            // Elementos
+            let iy = y + 76;
+            sec.preparedItems.forEach(it => {
+              ctx.fillStyle = sec.accent;
+              ctx.font = '700 17px ' + fontBase;
+              ctx.fillText(it.k, pad + 32, iy);
+              iy += 26;
+
+              ctx.fillStyle = '#334155';
+              ctx.font = '400 20px ' + fontBase;
+              it.vLines.forEach(line => {
+                ctx.fillText(line, pad + 32, iy);
+                iy += 28;
+              });
+              iy += 14;
+            });
+
+            y += sec.boxH + 26;
+          });
+
+          // Caja de cierre inspiradora
+          const qGrad = ctx.createLinearGradient(pad, y, pad + contentW, y + quoteBoxH);
+          qGrad.addColorStop(0, '#EFF6FF');
+          qGrad.addColorStop(0.5, '#F5F3FF');
+          qGrad.addColorStop(1, '#F0FDFA');
+          roundRectPath(ctx, pad, y, contentW, quoteBoxH, 20);
+          ctx.fillStyle = qGrad;
+          ctx.fill();
+          ctx.strokeStyle = '#BFDBFE';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = '#0F172A';
+          ctx.font = '600 22px ' + fontBase;
+          let qy = y + 44;
+          quoteLines.forEach(line => {
+            ctx.fillText(line, pad + 36, qy);
+            qy += 32;
+          });
+
+          // Descargar como PNG
+          const dataUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = 'mi-mapa-de-aptitudes.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Imagen PNG descargada');
+        } catch (err) {
+          window.print();
+        }
+      }
+
+      /* ======================================================================
+         10. MODAL "UNA PAUSA PARA RECONOCERME" Y OTROS MODALES
+         ====================================================================== */
+      function renderPauseModal() {
+        const idx = state.pauseIndex % PAUSE_QUESTIONS.length;
+        document.getElementById('pause-question-text').textContent = PAUSE_QUESTIONS[idx];
+        document.getElementById('pause-note-input').value = state.pauseNotes[idx] || '';
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'modal-pause') renderPauseModal();
+        el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      /* ======================================================================
+         11. MANEJO DE EVENTOS (DELEGACIÓN LIMPIA)
+         ====================================================================== */
+      function bindEvents() {
+        // Navegación global por data-goto
+        document.addEventListener('click', (e) => {
+          const gotoEl = e.target.closest('[data-goto]');
+          if (gotoEl) {
+            goToStation(gotoEl.getAttribute('data-goto'));
+            return;
+          }
+
+          // Cerrar modales
+          const closeBtn = e.target.closest('[data-close-modal]');
+          if (closeBtn) {
+            closeModal(closeBtn.getAttribute('data-close-modal'));
+            return;
+          }
+          if (e.target.classList.contains('modal-backdrop')) {
+            e.target.classList.remove('open');
+            return;
+          }
+
+          // Estación 1: seleccionar situaciones
+          const s1Btn = e.target.closest('[data-s1-id]');
+          if (s1Btn) {
+            const id = s1Btn.getAttribute('data-s1-id');
+            const idx = state.s1Selected.indexOf(id);
+            if (idx >= 0) state.s1Selected.splice(idx, 1);
+            else state.s1Selected.push(id);
+            renderS1();
+            saveState(true);
+            return;
+          }
+
+          // Estación 2: asignar nivel en escalera
+          const lvlBtn = e.target.closest('[data-cap][data-lvl]');
+          if (lvlBtn) {
+            const cap = lvlBtn.getAttribute('data-cap');
+            const lvl = lvlBtn.getAttribute('data-lvl');
+            if (state.s2Ladder[cap] === lvl) {
+              delete state.s2Ladder[cap];
+            } else {
+              state.s2Ladder[cap] = lvl;
+            }
+            renderS2();
+            saveState(true);
+            return;
+          }
+
+          // Estación 3: expandir/contraer tarjeta de familia
+          const famHeader = e.target.closest('[data-toggle-fam]');
+          if (famHeader) {
+            const fid = famHeader.getAttribute('data-toggle-fam');
+            const idx = state.s3Expanded.indexOf(fid);
+            if (idx >= 0) state.s3Expanded.splice(idx, 1);
+            else state.s3Expanded.push(fid);
+            renderS3Families();
+            saveState(false);
+            return;
+          }
+
+          // Estación 3: asociar aptitudes a situaciones cotidianas
+          const assocBtn = e.target.closest('[data-sc][data-fam]');
+          if (assocBtn) {
+            const sc = assocBtn.getAttribute('data-sc');
+            const fam = assocBtn.getAttribute('data-fam');
+            const arr = state.s3Assoc[sc] || [];
+            const idx = arr.indexOf(fam);
+            if (idx >= 0) arr.splice(idx, 1);
+            else arr.push(fam);
+            state.s3Assoc[sc] = arr;
+            renderS3Scenarios();
+            saveState(false);
+            return;
+          }
+
+          // Estación 4: pestañas del mapa personal
+          const mapTab = e.target.closest('[data-map-tab]');
+          if (mapTab) {
+            state.s4ActiveTab = mapTab.getAttribute('data-map-tab');
+            renderS4Map();
+            saveState(false);
+            return;
+          }
+
+          // Estación 4: marcar/desmarcar aptitud en categoría activa
+          const mapToggle = e.target.closest('[data-map-toggle]');
+          if (mapToggle) {
+            const fid = mapToggle.getAttribute('data-map-toggle');
+            const arr = state.s4Map[state.s4ActiveTab] || [];
+            const idx = arr.indexOf(fid);
+            if (idx >= 0) arr.splice(idx, 1);
+            else arr.push(fid);
+            state.s4Map[state.s4ActiveTab] = arr;
+            renderS4Map();
+            saveState(true);
+            return;
+          }
+
+          // Estación 4: etiquetar evidencias con aptitudes
+          const evTag = e.target.closest('[data-ev-tag][data-fam]');
+          if (evTag) {
+            const qid = evTag.getAttribute('data-ev-tag');
+            const fid = evTag.getAttribute('data-fam');
+            const entry = state.s4Evidences[qid] || { text: '', tags: [] };
+            const idx = entry.tags.indexOf(fid);
+            if (idx >= 0) entry.tags.splice(idx, 1);
+            else entry.tags.push(fid);
+            state.s4Evidences[qid] = entry;
+            renderS4Evidences();
+            saveState(false);
+            return;
+          }
+
+          // Estación 5: chips de acción concreta
+          const actBtn = e.target.closest('[data-s5-action]');
+          if (actBtn) {
+            const act = actBtn.getAttribute('data-s5-action');
+            state.s5Challenge.action = state.s5Challenge.action === act ? '' : act;
+            renderS5();
+            saveState(true);
+            return;
+          }
+        });
+
+        // Teclado en tarjetas preview de bienvenida
+        document.querySelectorAll('.preview-card').forEach(card => {
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goToStation(card.getAttribute('data-goto'));
+            }
+          });
+        });
+
+        // Botones principales de cabecera y bienvenida
+        document.getElementById('btn-home').addEventListener('click', () => goToStation('welcome'));
+        document.getElementById('btn-start-journey').addEventListener('click', () => {
+          const target = state.currentStation && state.currentStation !== 'welcome' ? state.currentStation : 's1';
+          goToStation(target);
+        });
+        document.getElementById('btn-go-final-shortcut').addEventListener('click', () => goToStation('final'));
+
+        // Desplegar / contraer todas las familias (Estación 3)
+        document.getElementById('btn-toggle-all-families').addEventListener('click', () => {
+          if (state.s3Expanded.length === APTITUDE_FAMILIES.length) {
+            state.s3Expanded = [];
+          } else {
+            state.s3Expanded = APTITUDE_FAMILIES.map(f => f.id);
+          }
+          renderS3Families();
+          saveState(false);
+        });
+
+        // Inputs de texto Estación 4 (Evidencias)
+        document.getElementById('s4-evidences-container').addEventListener('input', (e) => {
+          const qid = e.target.getAttribute('data-ev-text');
+          if (!qid) return;
+          if (!state.s4Evidences[qid]) state.s4Evidences[qid] = { text: '', tags: [] };
+          state.s4Evidences[qid].text = e.target.value;
+          saveState(false);
+        });
+
+        // Inputs de texto Estación 4 (Lo que otros reconocen)
+        ['q1', 'q2', 'q3'].forEach(k => {
+          document.getElementById('other-' + k).addEventListener('input', (e) => {
+            state.s4Others[k] = e.target.value;
+            saveState(false);
+          });
+        });
+
+        // Inputs Estación 5
+        document.getElementById('s5-apt-select').addEventListener('change', (e) => {
+          state.s5Challenge.aptitude = e.target.value;
+          document.getElementById('s5-custom-wrap').style.display = e.target.value === 'custom' ? 'block' : 'none';
+          updateS5Feedback();
+          saveState(true);
+        });
+
+        const s5FieldMap = {
+          's5-custom-apt': 'customAptitude',
+          's5-why': 'why',
+          's5-need': 'need',
+          's5-exp': 'experience',
+          's5-step': 'step',
+          's5-commitment': 'commitment'
+        };
+        Object.keys(s5FieldMap).forEach(elId => {
+          document.getElementById(elId).addEventListener('input', (e) => {
+            state.s5Challenge[s5FieldMap[elId]] = e.target.value;
+            updateS5Feedback();
+            saveState(false);
+          });
+        });
+
+        // Frases de cierre (Experiencia final)
+        ['p1', 'p2', 'p3', 'p4'].forEach(k => {
+          document.getElementById('close-' + k).addEventListener('input', (e) => {
+            state.closingPhrases[k] = e.target.value;
+            saveState(false);
+          });
+        });
+
+        // Modal "Una pausa para reconocerme"
+        document.getElementById('btn-open-pause').addEventListener('click', () => openModal('modal-pause'));
+        document.getElementById('btn-next-pause-q').addEventListener('click', () => {
+          state.pauseIndex = (state.pauseIndex + 1) % PAUSE_QUESTIONS.length;
+          renderPauseModal();
+          saveState(false);
+        });
+        document.getElementById('pause-note-input').addEventListener('input', (e) => {
+          const idx = state.pauseIndex % PAUSE_QUESTIONS.length;
+          state.pauseNotes[idx] = e.target.value;
+          saveState(false);
+        });
+
+        // Modal Reiniciar
+        document.getElementById('btn-open-reset').addEventListener('click', () => openModal('modal-reset'));
+        document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+          state = getDefaultState();
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          closeModal('modal-reset');
+          initRenderAll();
+          goToStation('welcome');
+          showToast('Recorrido reiniciado');
+        });
+
+        // Botones finales
+        document.getElementById('btn-print-map').addEventListener('click', () => window.print());
+        document.getElementById('btn-download-map').addEventListener('click', downloadMapAsPNG);
+        document.getElementById('btn-continue-possibilities').addEventListener('click', () => openModal('modal-possibilities'));
+
+        // Acciones dentro del modal "Continuar descubriendo mis posibilidades"
+        document.getElementById('btn-poss-download').addEventListener('click', () => {
+          closeModal('modal-possibilities');
+          downloadMapAsPNG();
+        });
+        document.getElementById('btn-poss-pause').addEventListener('click', () => {
+          closeModal('modal-possibilities');
+          openModal('modal-pause');
+        });
+        document.getElementById('btn-poss-explore').addEventListener('click', () => {
+          closeModal('modal-possibilities');
+          goToStation('s3');
+        });
+        document.getElementById('btn-poss-challenge').addEventListener('click', () => {
+          closeModal('modal-possibilities');
+          goToStation('s5');
+        });
+
+        // Cerrar modales con Escape
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+        });
+      }
+
+      /* ======================================================================
+         12. INICIALIZACIÓN
+         ====================================================================== */
+      function initRenderAll() {
+        renderS1();
+        renderS2();
+        renderS3Families();
+        renderS3Scenarios();
+        renderS4Map();
+        renderS4Evidences();
+        renderS5();
+        renderFinalDashboard();
+        renderJourneyNav();
+        updateProgressUI();
+      }
+
+      function init() {
+        initRenderAll();
+        bindEvents();
+        // Restaurar la estación activa guardada
+        const initialStation = STATIONS.some(s => s.id === state.currentStation) ? state.currentStation : 'welcome';
+        document.querySelectorAll('.station-view').forEach(sec => {
+          sec.classList.toggle('active', sec.id === 'view-' + initialStation);
+        });
+        renderJourneyNav();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
